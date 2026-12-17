@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshBite - Discover delicious food, explore restaurants and order your favourites online.">
+    <title>FreshBite | Delicious Food Delivered Fresh</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement">
+        <p><i class="fa-solid fa-bolt"></i> Free delivery on your first order! Use code <strong>FRESH10</strong></p>
+        <button id="closeAnnouncement"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-utensils"></i></span>
+                Fresh<span>Bite.</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#restaurants">Restaurants</a>
+                <a href="#menu">Explore Menu</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchToggle" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <a href="#account" class="icon-btn" aria-label="Account">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+                <a href="#cart" class="cart-button">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+
+                <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="search-panel" id="searchPanel">
+            <input type="search" id="globalSearch" placeholder="Search delicious food...">
+            <button id="searchButton"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Home Hero -->
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="eyebrow"><i class="fa-solid fa-fire"></i> Fresh food, happy mood</span>
+                    <h1>Good food.<br>Good mood.<br><span>Great moments.</span></h1>
+                    <p>Discover amazing restaurants, delicious dishes and fresh flavours delivered right to your doorstep.</p>
+
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary">Explore Menu <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#restaurants" class="btn btn-outline">Find Restaurants</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div><strong>50+</strong><small>Restaurants</small></div>
+                        <div><strong>100+</strong><small>Delicious dishes</small></div>
+                        <div><strong>4.9★</strong><small>Customer rating</small></div>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop"
+                        alt="Fresh and delicious healthy food bowl"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900&auto=format&fit=crop';"
+                    >
+
+                    <div class="floating-card delivery-card">
+                        <i class="fa-solid fa-motorcycle"></i>
+                        <div><strong>Fast Delivery</strong><small>Fresh at your door</small></div>
+                    </div>
+
+                    <div class="floating-card rating-card">
+                        <i class="fa-solid fa-star"></i>
+                        <strong>4.9/5</strong>
+                        <small>Customer love</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Location -->
+        <section class="location-strip">
+            <div class="container location-content">
+                <div><i class="fa-solid fa-location-dot"></i> Delivering deliciousness to your doorstep</div>
+                <a href="#restaurants">Explore nearby <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section categories-section" id="categories">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">WHAT ARE YOU CRAVING?</span>
+                        <h2>Explore by <span>category</span></h2>
+                    </div>
+                    <a href="#menu" class="text-link">View all <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="category-grid" id="categoryGrid"></div>
+            </div>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="offer-section">
+            <div class="container offer-banner">
+                <div>
+                    <span class="eyebrow">LIMITED TIME OFFER</span>
+                    <h2>Delicious deals<br>you can't resist!</h2>
+                    <p>Enjoy exclusive savings on your favourite meals.</p>
+                    <button class="btn btn-light" id="offerButton">Grab the deal <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="offer-image">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Special pizza offer">
+                    <span class="discount-badge">20% OFF</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Food -->
+        <section class="section" id="menu">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">MADE WITH LOVE</span>
+                        <h2>Our popular <span>dishes</span></h2>
+                        <p>Handpicked favourites that make every bite special.</p>
+                    </div>
+                    <a href="#menuGrid" class="text-link">Explore all <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="filter-buttons" id="dietFilters">
+                        <button class="filter-btn active" data-diet="All">All</button>
+                        <button class="filter-btn" data-diet="Veg">Vegetarian</button>
+                        <button class="filter-btn" data-diet="Non-Veg">Non-Veg</button>
+                        <button class="filter-btn" data-diet="Vegan">Vegan</button>
+                        <button class="filter-btn" data-diet="Gluten-Free">Gluten-Free</button>
+                    </div>
+
+                    <select id="sortFood">
+                        <option value="default">Sort by: Featured</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+
+                <div class="food-grid" id="menuGrid"></div>
+            </div>
+        </section>
+
+        <!-- Restaurants -->
+        <section class="section restaurants-section" id="restaurants">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DISCOVER AMAZING PLACES</span>
+                        <h2>Popular <span>restaurants</span></h2>
+                        <p>Find your next favourite dining destination.</p>
+                    </div>
+                </div>
+
+                <div class="restaurant-filters">
+                    <select id="cuisineFilter">
+                        <option value="All">All Cuisines</option>
+                        <option value="Indian">Indian</option>
+                        <option value="Italian">Italian</option>
+                        <option value="Chinese">Chinese</option>
+                        <option value="Fast Food">Fast Food</option>
+                    </select>
+
+                    <select id="ratingFilter">
+                        <option value="0">All Ratings</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="4.5">4.5+ Stars</option>
+                    </select>
+
+                    <select id="priceFilter">
+                        <option value="All">All Prices</option>
+                        <option value="Budget">Budget</option>
+                        <option value="Mid">Moderate</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+
+                <div class="restaurant-grid" id="restaurantGrid"></div>
+            </div>
+        </section>
+
+        <!-- Product Details -->
+        <section class="section product-section" id="productDetails">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">FOOD DETAILS</span>
+                        <h2>Dish <span>spotlight</span></h2>
+                    </div>
+                </div>
+                <div id="productDetailContent" class="product-detail-content">
+                    <p>Select a food item to explore its details.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart -->
+        <section class="section cart-section" id="cart">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR SELECTION</span>
+                        <h2>Your shopping <span>cart</span></h2>
+                    </div>
+                </div>
+                <div class="cart-layout">
+                    <div id="cartItems" class="cart-items"></div>
+                    <div id="cartSummary" class="cart-summary"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout -->
+        <section class="section checkout-section" id="checkout">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ALMOST THERE</span>
+                        <h2>Complete your <span>order</span></h2>
+                    </div>
+                </div>
+
+                <form id="checkoutForm" class="checkout-form">
+                    <div class="checkout-fields">
+                        <h3><i class="fa-solid fa-location-dot"></i> Delivery details</h3>
+
+                        <div class="form-grid">
+                            <input type="text" id="checkoutName" placeholder="Full name" required>
+                            <input type="tel" id="checkoutPhone" placeholder="Phone number" required>
+                            <input type="email" id="checkoutEmail" placeholder="Email address" required>
+                            <input type="text" id="checkoutPincode" placeholder="PIN code" required>
+                        </div>
+
+                        <textarea id="checkoutAddress" placeholder="Complete delivery address" required></textarea>
+
+                        <h3><i class="fa-solid fa-clock"></i> Delivery time</h3>
+                        <select id="deliveryTime" required>
+                            <option value="ASAP">As soon as possible (30–45 mins)</option>
+                            <option value="12:00 PM - 1:00 PM">12:00 PM - 1:00 PM</option>
+                            <option value="1:00 PM - 2:00 PM">1:00 PM - 2:00 PM</option>
+                            <option value="6:00 PM - 7:00 PM">6:00 PM - 7:00 PM</option>
+                            <option value="7:00 PM - 8:00 PM">7:00 PM - 8:00 PM</option>
+                        </select>
+
+                        <h3><i class="fa-solid fa-credit-card"></i> Payment method</h3>
+                        <div class="payment-options">
+                            <label><input type="radio" name="payment" value="UPI" checked> UPI</label>
+                            <label><input type="radio" name="payment" value="Card"> Card</label>
+                            <label><input type="radio" name="payment" value="COD"> Cash on Delivery</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-btn">Place Order <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                    <div id="checkoutSummary" class="checkout-summary"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Account -->
+        <section class="section account-section" id="account">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR FRESHBITE SPACE</span>
+                        <h2>My <span>account</span></h2>
+                    </div>
+                </div>
+                <div id="accountContent" class="account-content"></div>
+            </div>
+        </section>
+
+        <!-- Wishlist -->
+        <section class="section wishlist-section" id="wishlist">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR FAVOURITES</span>
+                        <h2>My <span>wishlist</span></h2>
+                    </div>
+                </div>
+                <div id="wishlistContent" class="food-grid"></div>
+            </div>
+        </section>
+
+        <!-- Orders -->
+        <section class="section orders-section" id="orders">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR FOOD JOURNEY</span>
+                        <h2>My <span>orders</span></h2>
+                    </div>
+                </div>
+                <div id="ordersContent"></div>
+            </div>
+        </section>
+
+        <!-- Order Tracking -->
+        <section class="section tracking-section" id="tracking">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">FOLLOW YOUR ORDER</span>
+                        <h2>Order <span>tracking</span></h2>
+                    </div>
+                </div>
+                <div id="trackingContent"></div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="section reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">REAL CUSTOMER STORIES</span>
+                        <h2>What people <span>say</span></h2>
+                    </div>
+                </div>
+                <div id="reviewsContent" class="reviews-grid"></div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section about-section" id="about">
+            <div class="container about-layout">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=900" alt="FreshBite food preparation">
+                </div>
+                <div class="about-text">
+                    <span class="eyebrow">OUR STORY</span>
+                    <h2>Made fresh.<br>Served with <span>love.</span></h2>
+                    <p>At FreshBite, we believe great food brings people together. Our mission is to connect food lovers with amazing restaurants and deliver happiness in every order.</p>
+                    <div class="about-features">
+                        <p><i class="fa-solid fa-check-circle"></i> Fresh and quality ingredients</p>
+                        <p><i class="fa-solid fa-check-circle"></i> Trusted restaurant partners</p>
+                        <p><i class="fa-solid fa-check-circle"></i> Reliable delivery experience</p>
+                    </div>
+                    <a href="#contact" class="btn btn-primary">Know More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">WE'D LOVE TO HEAR FROM YOU</span>
+                        <h2>Get in <span>touch</span></h2>
+                    </div>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-info">
+                        <div><i class="fa-solid fa-phone"></i><p><strong>Call Us</strong><br>+91 98765 43210</p></div>
+                        <div><i class="fa-solid fa-envelope"></i><p><strong>Email Us</strong><br>hello@freshbite.com</p></div>
+                        <div><i class="fa-solid fa-clock"></i><p><strong>Working Hours</strong><br>Every day, 9 AM - 11 PM</p></div>
+                        <div><i class="fa-solid fa-location-dot"></i><p><strong>Our Location</strong><br>FreshBite, India</p></div>
+                    </div>
+
+                    <form id="contactForm" class="contact-form">
+                        <input type="text" id="contactName" placeholder="Your name" required>
+                        <input type="email" id="contactEmail" placeholder="Your email" required>
+                        <input type="text" id="contactSubject" placeholder="Subject" required>
+                        <textarea id="contactMessage" placeholder="Write your message..." required></textarea>
+                        <button class="btn btn-primary" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#home" class="logo footer-logo">Fresh<span>Bite.</span></a>
+                <p>Bringing fresh flavours and happiness straight to your doorstep.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4>Explore</h4>
+                <a href="#home">Home</a>
+                <a href="#restaurants">Restaurants</a>
+                <a href="#menu">Our Menu</a>
+                <a href="#wishlist">Wishlist</a>
+            </div>
+
+            <div>
+                <h4>My Account</h4>
+                <a href="#account">My Profile</a>
+                <a href="#orders">My Orders</a>
+                <a href="#cart">Shopping Cart</a>
+                <a href="#tracking">Track Order</a>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+                <p>hello@freshbite.com</p>
+                <p>+91 98765 43210</p>
+                <p>Available every day</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 FreshBite. All rights reserved. Made with <i class="fa-solid fa-heart"></i> for food lovers.</p>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeAuth"><i class="fa-solid fa-xmark"></i></button>
+            <div id="authContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
